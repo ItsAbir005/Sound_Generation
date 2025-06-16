@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Music Generator</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Link to your custom CSS file -->
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-900 to-purple-900 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg rounded-3xl shadow-xl p-8 md:p-12 max-w-lg w-full transform transition-all duration-300 hover:scale-105 border border-purple-500">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white text-center mb-6 drop-shadow-lg font-inter">
+            AI Music Generator
+        </h1>
+        <p class="text-white text-opacity-80 text-center mb-8 font-inter">
+            Enter a starting note/chord (e.g., C4, 6.10.1) or leave it empty for a random start, then click Generate!
+        </p>
+
+        <div class="mb-6">
+            <label for="seedInput" class="block text-white text-opacity-90 text-lg font-semibold mb-2 font-inter">Starting Seed:</label>
+            <input
+                type="text"
+                id="seedInput"
+                class="w-full p-3 rounded-xl bg-white bg-opacity-20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 border border-transparent focus:border-purple-600 font-inter"
+                placeholder="e.g., C4 or 6.10.1"
+            >
+        </div>
+
+        <button
+            id="generateButton"
+            class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-opacity-75 font-inter"
+        >
+            Generate Music
+        </button>
+
+        <!-- Loading indicator for when music is being generated -->
+        <div id="loadingIndicator" class="hidden text-white text-opacity-90 text-center mt-6 flex items-center justify-center font-inter">
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Generating music... Please wait.
+        </div>
+
+        <!-- Message box for displaying errors or notifications -->
+        <div id="errorMessageBox" class="hidden bg-red-600 bg-opacity-70 text-white p-4 rounded-xl mt-6 font-inter shadow-md">
+            <p id="errorMessage"></p>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-purple-600">
+            <label class="block text-white text-opacity-90 text-lg font-semibold mb-3 font-inter">Generated Music:</label>
+            <!-- Audio player for MIDI output -->
+            <audio id="audioPlayer" controls class="w-full rounded-xl shadow-md font-inter">
+                Your browser does not support the audio element.
+            </audio>
+            <!-- NEW: Container for the download link -->
+            <div id="downloadLinkContainer" class="hidden text-center mt-4">
+                <a id="downloadLink" href="#" download class="inline-block bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 px-4 rounded-xl transition-colors duration-300 text-sm font-inter">
+                    Download MIDI
+                </a>
+            </div>
+            <p class="text-white text-opacity-70 text-sm text-center mt-2 font-inter">
+                (Playback might vary based on browser's MIDI support)
+            </p>
+        </div>
+    </div>
+    <script src="/script.js"></script>
+</body>
+</html>

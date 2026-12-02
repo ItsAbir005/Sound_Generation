@@ -1,0 +1,14 @@
+lstm seed=2 params=944,698 train_pieces=280
+step   100 train 1.734 val_bits 2.383 val_acc 0.507  19s
+step   200 train 1.153 val_bits 1.687 val_acc 0.645  39s
+step   300 train 0.928 val_bits 1.485 val_acc 0.682  58s
+step   400 train 0.959 val_bits 1.426 val_acc 0.699  76s
+step   500 train 0.768 val_bits 1.366 val_acc 0.713  96s
+step   600 train 0.775 val_bits 1.345 val_acc 0.716  114s
+step   700 train 0.612 val_bits 1.361 val_acc 0.718  134s
+step   800 train 0.586 val_bits 1.365 val_acc 0.723  153s
+step   900 train 0.564 val_bits 1.370 val_acc 0.720  171s
+step  1000 train 0.529 val_bits 1.388 val_acc 0.721  189s
+step  1100 train 0.541 val_bits 1.391 val_acc 0.723  207s
+step  1200 train 0.502 val_bits 1.418 val_acc 0.722  225s
+DONE lstm seed=2: val_bits 1.345 test_bits 1.351 test_ppl 2.55 test_acc 0.719

@@ -1,0 +1,17 @@
+transformer seed=1 params=651,706 train_pieces=280
+step   100 train 1.980 val_bits 2.850 val_acc 0.341  47s
+step   200 train 1.787 val_bits 2.469 val_acc 0.430  94s
+step   300 train 1.511 val_bits 1.978 val_acc 0.554  144s
+step   400 train 1.406 val_bits 1.763 val_acc 0.605  193s
+step   500 train 1.248 val_bits 1.646 val_acc 0.633  244s
+step   600 train 1.200 val_bits 1.575 val_acc 0.649  297s
+step   700 train 1.230 val_bits 1.529 val_acc 0.663  351s
+step   800 train 1.078 val_bits 1.498 val_acc 0.669  400s
+step   900 train 1.091 val_bits 1.468 val_acc 0.671  450s
+step  1000 train 1.102 val_bits 1.451 val_acc 0.675  500s
+step  1100 train 1.044 val_bits 1.431 val_acc 0.678  555s
+step  1200 train 1.015 val_bits 1.413 val_acc 0.682  608s
+step  1300 train 1.041 val_bits 1.407 val_acc 0.682  663s
+step  1400 train 1.061 val_bits 1.400 val_acc 0.686  717s
+step  1500 train 1.092 val_bits 1.393 val_acc 0.685  769s
+DONE transformer seed=1: val_bits 1.393 test_bits 1.401 test_ppl 2.64 test_acc 0.685

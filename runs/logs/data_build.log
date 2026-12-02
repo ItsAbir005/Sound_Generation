@@ -1,0 +1,4 @@
+cached 351 chorales, skipped 20
+pieces 351 train/val/test 280 35 36
+vocab 58 pitch range 31 84
+tokens total 151141 median len 387 min 195 max 1547

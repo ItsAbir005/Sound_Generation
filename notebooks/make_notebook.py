@@ -43,7 +43,12 @@ writer.append("print('wrote', sorted(p.name for p in WORK.glob('*.py')))")
 cells.append(code("\n".join(writer)))
 
 cells.append(code('''import subprocess, sys
-import music21, torch
+try:
+    import music21
+except ImportError:  # fresh Kaggle image: needs Internet ON in notebook settings
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "music21"])
+    import music21
+import torch
 print("music21", music21.__version__, "| torch", torch.__version__, "| python", sys.version.split()[0])
 
 def run(*args):

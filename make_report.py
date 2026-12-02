@@ -87,7 +87,7 @@ A small, fully reproducible study of symbolic music generation. Four-voice Bach 
 sequences, three language models are trained on the same data, and the pieces they generate are compared with
 real held-out Bach using both likelihood and music-theory metrics.
 
-Kaggle notebook (reduced re-run of this pipeline): https://www.kaggle.com/code/abmaity/music-generation-lstm
+Kaggle notebook (reduced re-run of this pipeline): https://www.kaggle.com/code/abmaity/bach-chorale-generation
 
 **Main findings** (details and caveats below)
 

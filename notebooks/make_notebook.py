@@ -16,14 +16,13 @@ def code(text):
     return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": text.splitlines(True)}
 
 
-def embed_images(text):
-    def sub(m):
-        data = base64.b64encode((ROOT / m.group(2)).read_bytes()).decode()
-        return f"![{m.group(1)}](data:image/png;base64,{data})"
-    return re.sub(r"!\[([^\]]*)\]\(([^)]+\.png)\)", sub, text)
+def link_images(text):
+    """Point figures at the repo's raw files (keeps the notebook source tiny; Kaggle limits it to 1 MB)."""
+    raw = "https://raw.githubusercontent.com/ItsAbir005/Sound_Generation/main/"
+    return re.sub(r"!\[([^\]]*)\]\(([^)]+\.png)\)", lambda m: f"![{m.group(1)}]({raw}{m.group(2)})", text)
 
 
-readme = embed_images((ROOT / "README.md").read_text())
+readme = link_images((ROOT / "README.md").read_text())
 cells = [md(f"> Code, results and MIDI samples: [{GITHUB}]({GITHUB}). The text below is the project README; "
             "the code cells at the end of this notebook re-run a reduced version of the pipeline "
             "(n-gram + one LSTM seed, about 7 minutes on CPU).\n"), md(readme)]
